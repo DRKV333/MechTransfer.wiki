@@ -43,7 +43,7 @@ This method is used to query the items stored by the container.
 In most cases `EnumerateItems` will be an iterator method. It should yield a Tuple for each slot that the container has. `Item1` of the Tuple should be an `Item` object representing the stored stack of items in the slot. The `Stack` value of this item should not be larger than `maxStack`. It is safe to use the item object stored by the container directly, it will not be modified. `Item2` of the tuple should be a key, that identifies the slot. MechTransfer does not use this value directly, it will be sent to `TakeItem` to specify the slot. If the container does not use a slot based system, `Item2` may be null. The method may simply yield `break` and remain otherwise unimplemented if the container does not support item extraction.
 
 ## void TakeItem(int x, int y, object slot, int amount)
-This method may be called immediately after `EnumerateItems` if a devices has successfully transferred an item.
+This method may be called immediately after `EnumerateItems` if a device has successfully transferred an item.
 
 * `int x` - This is the x coordinate of the targeted tile.
 * `int y` - This is the y coordinate of the targeted tile.
@@ -57,9 +57,9 @@ For a general use case see [ChestAdapter](https://github.com/DRKV333/MechTransfe
 
 # Registering adapters
 
-Adapters have to registers to MechTransfer via `Call()`. This should always happen in `PostSetupContent()`. There are two different way to register adapters.
+Adapters have to register to MechTransfer via `Call()`. This should always happen in `PostSetupContent()`. There are two different way to register adapters.
 
-## Registering via reflections
+## Registering via reflection
     public override void PostSetupContent()
     {
         Mod mechTansfer = ModLoader.GetMod("MechTransfer");
@@ -70,7 +70,7 @@ Adapters have to registers to MechTransfer via `Call()`. This should always happ
             mechTansfer.Call("RegisterAdapterReflection", adapter, new int[] { TileType<MyContainerTile>() });
         }
     }
-The third argument to `mechTansfer.Call` is an array containing the tile types this adapter should be used for. In this case, the names of the adapter methods should exactly match the ones outlined above. Although these methods will be loaded through reflections, there shouldn't be any noticeable performance drop.
+The third argument to `mechTansfer.Call` is an array containing the tile types this adapter should be used for. In this case, the names of the adapter methods should exactly match the ones outlined above. Although these methods will be loaded through reflection, there shouldn't be any noticeable performance drop.
 
 ## Registering via delegates
     public override void PostSetupContent()
